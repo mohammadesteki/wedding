@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e9e1d4">
+<meta name="color-scheme" content="light">
+<title>محمد و کوثر</title>
+<meta property="og:title" content="محمد و کوثر، دعوت به جشن عروسی">
+<meta property="og:description" content="چهارشنبه 02.10.1405، ساعت 18:30، باغ عمارت مزرعه">
+<meta property="og:image" content="https://mohammadesteki.github.io/wedding/preview.jpg">
+<style>
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Naskh"; src: url("fonts/NotoNaskh.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Great Vibes"; src: url("fonts/GreatVibes-Wedding.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --ink: #5a2a1c;
+  --ink-soft: #7a4a35;
+  --paper: #f3eee6;
+  --surround: #e9e1d4;
+  --card-height: 100svh;
+  --w: min(100vw, var(--card-height) * 9 / 16);
+}
+@supports not (height: 100svh) {
+  :root { --card-height: 100vh; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surround);
+  color: var(--ink);
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.7;
+}
+
+p, h1, h2 { margin: 0; }
+
+.card {
+  position: relative;
+  width: var(--w);
+  height: var(--card-height);
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--w) * 0.07);
+  background: var(--paper);
+  text-align: center;
+}
+.card > * { position: relative; }
+.paper, .strands { position: absolute; inset-inline: 0; bottom: 0; width: 100%; }
+.paper { height: 100%; }
+.strands { height: 55%; }
+
+.script {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: calc(var(--w) * 0.25);
+  line-height: 1;
+}
+
+.verse {
+  margin-top: calc(var(--w) * 0.035);
+  font-weight: 700;
+  font-size: calc(var(--w) * 0.036);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.details {
+  display: flex;
+  gap: calc(var(--w) * 0.05);
+  margin-top: calc(var(--w) * 0.07);
+  padding-inline: calc(var(--w) * 0.08);
+  width: 100%;
+}
+.when, .where { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: start; }
+.when { padding-inline-end: calc(var(--w) * 0.05); border-inline-end: 2px solid var(--ink); }
+.date, .time, .venue { font-family: "Naskh", serif; line-height: 1.5; }
+.date { font-weight: 700; font-size: calc(var(--w) * 0.068); }
+.time { font-size: calc(var(--w) * 0.064); color: var(--ink-soft); }
+.venue { font-weight: 600; font-size: calc(var(--w) * 0.048); }
+.address { font-weight: 700; font-size: calc(var(--w) * 0.028); color: var(--ink-soft); }
+
+.link {
+  align-self: start;
+  margin-top: calc(var(--w) * 0.012);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: calc(var(--w) * 0.03);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.couple {
+  display: flex;
+  align-items: center;
+  margin-top: calc(var(--w) * 0.1);
+}
+.role { font-size: calc(var(--w) * 0.046); margin-inline: calc(var(--w) * 0.005); padding-top: calc(var(--w) * 0.07); }
+.heart { width: calc(var(--w) * 0.2); }
+
+.names {
+  font-family: "Naskh", serif;
+  font-size: calc(var(--w) * 0.052);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.kids {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: calc(var(--w) * 0.02);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.rsvp-open {
+  position: absolute;
+  bottom: calc(var(--w) * 0.05 + env(safe-area-inset-bottom));
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(60, 30, 20, 0.25);
+}
+.button--quiet { background: var(--paper); color: var(--ink); box-shadow: none; }
+.button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+dialog {
+  width: min(92vw, 380px);
+  border: 0;
+  border-radius: 22px;
+  padding: 24px 20px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(60, 30, 20, 0.3);
+}
+dialog::backdrop { background: rgba(60, 35, 25, 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+#gate::backdrop { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+dialog h2 { font-family: "Naskh", serif; font-size: 24px; margin-bottom: 6px; }
+dialog p { margin-bottom: 14px; color: var(--ink-soft); }
+.stack { display: grid; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.close { margin-top: 14px; }
+
+label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; text-align: start; }
+input {
+  font: inherit;
+  font-size: 16px;
+  padding: 11px 14px;
+  border: 1px solid #d9cbb8;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.error { min-height: 1.7em; color: #9c2f2f; font-size: 14px; }
+.status { margin-top: 12px; font-weight: 700; color: var(--ink); }
+.fallback p { margin: 12px 0 10px; }
+.contact { margin-top: 14px; font-size: 14px; }
+.contact a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <svg class="paper" aria-hidden="true">
+    <filter id="crumple" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="11"/>
+      <feDiffuseLighting lighting-color="#fffcf6" surfaceScale="5">
+        <feDistantLight azimuth="235" elevation="62"/>
+      </feDiffuseLighting>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#crumple)"/>
+  </svg>
+  <svg class="strands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#8a6a4a" stroke-opacity="0.75">
+    <path vector-effect="non-scaling-stroke" stroke-width="1.2" d="M8 100 C2 72 12 46 32 40 C52 34 58 12 74 6 C88 1 98 18 88 34 C78 50 98 62 97 82 C96 94 90 99 86 100"/>
+    <path vector-effect="non-scaling-stroke" stroke-width="1" d="M3 96 C4 66 20 52 40 44 C58 37 62 18 78 10 C92 4 96 24 84 38 C74 50 94 66 92 86 C91 95 95 99 99 100"/>
+    <path vector-effect="non-scaling-stroke" stroke-width="0.9" d="M14 100 C10 80 18 60 30 52 C44 44 66 46 70 30 C73 18 84 12 92 20"/>
+  </svg>
+
+  <h1 class="script" lang="en" dir="ltr">Wedding</h1>
+  <p class="verse">بیا تا گل برافشانیم و می در ساغر اندازیم<br>فلک را سقف بشکافیم و طرحی نو دراندازیم</p>
+
+  <div class="details">
+    <div class="when">
+      <p class="date">02.10.1405</p>
+      <p class="time">18:30</p>
+    </div>
+    <div class="where">
+      <p class="venue">باغ عمارت مزرعه</p>
+      <p class="address">کرج، انتهای جاده‌ی قزلحصار،<br>نرسیده به بلوار ابریشم،<br>بعد از کارواش ابریشم</p>
+      <button class="link" type="button" data-open="maps">مسیریابی</button>
+    </div>
+  </div>
+
+  <div class="couple">
+    <span class="role">داماد</span>
+    <svg class="heart" viewBox="0 0 100 90" aria-hidden="true">
+      <defs>
+        <clipPath id="heart-clip"><path id="heart-shape" d="M50 87 C46 83 5 58 4 30 C3 14 14 3 28 3 C39 3 46 10 50 19 C54 10 61 3 72 3 C86 3 97 14 96 30 C95 58 54 83 50 87 Z"/></clipPath>
+        <radialGradient id="heart-paint" cx="42%" cy="38%" r="70%">
+          <stop offset="0" stop-color="#b07052"/>
+          <stop offset="0.55" stop-color="#94513a"/>
+          <stop offset="1" stop-color="#7a3d2a"/>
+        </radialGradient>
+        <filter id="pigment">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+          <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.17  0 0 0 0 0.1  0 0 0 0.35 0"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="soft-edge"><feGaussianBlur stdDeviation="1.4"/></filter>
+      </defs>
+      <use href="#heart-shape" fill="url(#heart-paint)" filter="url(#pigment)"/>
+      <use href="#heart-shape" clip-path="url(#heart-clip)" fill="none" stroke="#5e2a1b" stroke-width="4" stroke-opacity="0.45" filter="url(#soft-edge)"/>
+    </svg>
+    <span class="role">عروس</span>
+  </div>
+  <p class="names">محمد و کوثر</p>
+
+  <img class="kids" src="kids.webp" alt="محمد و کوثر در کودکی">
+  <button class="button rsvp-open" type="button" data-open="rsvp">پاسخ به دعوت</button>
+</main>
+
+<dialog id="gate">
+  <h2>محمد و کوثر</h2>
+  <p>برای دیدن کارت دعوت، نام و شماره‌ی موبایلتان را بنویسید.</p>
+  <form id="gate-form" class="stack">
+    <label>نام و نام خانوادگی
+      <input id="guest-name" autocomplete="name">
+    </label>
+    <label>شماره‌ی موبایل
+      <input id="guest-phone" type="tel" autocomplete="tel" dir="ltr" placeholder="09xx xxx xxxx">
+    </label>
+    <p id="gate-error" class="error" role="alert"></p>
+    <button class="button" type="submit">دیدن کارت دعوت</button>
+  </form>
+</dialog>
+
+<dialog id="maps">
+  <h2>مسیریابی</h2>
+  <p>باغ عمارت مزرعه را در برنامه‌ی نقشه‌ی خودتان باز کنید.</p>
+  <div class="grid">
+    <a class="button button--quiet" href="https://neshan.org/maps/@35.785649,50.846964,16z,0p" target="_blank" rel="noopener">نشان</a>
+    <a class="button button--quiet" href="https://balad.ir/location?latitude=35.785649&amp;longitude=50.846964&amp;zoom=16.5" target="_blank" rel="noopener">بلد</a>
+    <a class="button button--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=35.785649%2C50.846964" target="_blank" rel="noopener">گوگل‌مپ</a>
+    <a class="button button--quiet" href="https://waze.com/ul?ll=35.785649%2C50.846964&amp;navigate=yes" target="_blank" rel="noopener">ویز</a>
+  </div>
+  <form method="dialog"><button class="button button--quiet close">بستن</button></form>
+</dialog>
+
+<dialog id="rsvp">
+  <h2 id="greeting"></h2>
+  <p>با شادی از شما دعوت می‌کنیم که در جشن عروسی ما کنارمان باشید. لطفاً خبرمان کنید که می‌آیید یا نه.</p>
+  <div class="stack">
+    <button class="button button--quiet" type="button" data-answer="yes">می‌آیم</button>
+    <button class="button button--quiet" type="button" data-answer="no">متأسفانه نمی‌توانم بیایم</button>
+  </div>
+  <p id="rsvp-status" class="status" role="status"></p>
+  <div id="rsvp-fallback" class="fallback" hidden>
+    <p>پاسخ شما ثبت نشد. با دکمه‌ی زیر همین پاسخ را پیامک کنید.</p>
+    <a id="rsvp-sms" class="button" href="#">فرستادن پیامک</a>
+  </div>
+  <p class="contact">سؤالی دارید؟ با محمد تماس بگیرید: <a href="tel:+989334146238" dir="ltr">0933 414 6238</a></p>
+  <form method="dialog"><button class="button button--quiet close">بستن</button></form>
+</dialog>
+
+<script>
+const SHEET_URL = "";
+const HOST_PHONE = "+989334146238";
+const STORAGE_KEY = "wedding-guest";
+const ANSWER_TEXT = { yes: "می‌آیم", no: "نمی‌توانم بیایم" };
+const THANKS_TEXT = { yes: "ممنون! منتظرتان هستیم.", no: "ممنون که خبر دادید. جایتان خالی خواهد بود." };
+
+function toLatinDigits(text) {
+  return text.replace(/[۰-۹٠-٩]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(digit) % 10);
+}
+
+function normalizedPhone(rawPhone) {
+  const digits = toLatinDigits(rawPhone).replace(/\D/g, "");
+  const match = digits.match(/^(?:0098|98|0)?(9\d{9})$/);
+  return match ? "0" + match[1] : null;
+}
+
+function savedGuest() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { return null; }
+}
+
+function rememberGuest(guest) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(guest)); } catch { }
+}
+
+async function sendToSheet(guest) {
+  if (!SHEET_URL) throw new Error("sheet not configured");
+  return fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify(guest),
+    signal: AbortSignal.timeout(10000),
+  });
+}
+
+let currentGuest = null;
+
+function showInvitation(guest) {
+  currentGuest = guest;
+  document.getElementById("greeting").textContent = guest.name + " عزیز،";
+  markAnswer(guest.answer);
+  gate.close();
+}
+
+function enterInvitation(event) {
+  event.preventDefault();
+  const name = document.getElementById("guest-name").value.trim();
+  const phone = normalizedPhone(document.getElementById("guest-phone").value);
+  const error = document.getElementById("gate-error");
+  if (!name) { error.textContent = "لطفاً نامتان را بنویسید."; return; }
+  if (!phone) { error.textContent = "شماره‌ی موبایل درست نیست؛ مثلاً 09121234567"; return; }
+  const guest = { name, phone, answer: "" };
+  rememberGuest(guest);
+  showInvitation(guest);
+  sendToSheet(guest).catch(() => {});
+}
+
+function markAnswer(answer) {
+  document.querySelectorAll("[data-answer]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.answer === answer));
+  });
+}
+
+function offerSms(guest) {
+  const message = `${guest.name} (${guest.phone}): ${ANSWER_TEXT[guest.answer]}`;
+  document.getElementById("rsvp-sms").href = `sms:${HOST_PHONE}?&body=${encodeURIComponent(message)}`;
+  document.getElementById("rsvp-fallback").hidden = false;
+  document.getElementById("rsvp-status").textContent = "";
+}
+
+function answerInvitation(answer) {
+  const guest = { ...currentGuest, answer };
+  const status = document.getElementById("rsvp-status");
+  currentGuest = guest;
+  rememberGuest(guest);
+  markAnswer(answer);
+  document.getElementById("rsvp-fallback").hidden = true;
+  status.textContent = "در حال ثبت…";
+  sendToSheet(guest)
+    .then(() => { status.textContent = THANKS_TEXT[answer]; })
+    .catch(() => offerSms(guest));
+}
+
+const gate = document.getElementById("gate");
+gate.addEventListener("cancel", (event) => event.preventDefault());
+gate.addEventListener("close", () => { if (!currentGuest) gate.showModal(); });
+document.getElementById("gate-form").addEventListener("submit", enterInvitation);
+document.querySelectorAll("[data-open]").forEach((button) => {
+  button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal());
+});
+document.querySelectorAll("[data-answer]").forEach((button) => {
+  button.addEventListener("click", () => answerInvitation(button.dataset.answer));
+});
+const returningGuest = savedGuest();
+if (returningGuest) showInvitation(returningGuest); else gate.showModal();
+</script>
+</body>
+</html>
