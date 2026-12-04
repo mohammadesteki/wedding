@@ -135,7 +135,6 @@ p, h1, h2 { margin: 0; }
 .date { font-weight: 700; font-size: calc(var(--w) * 0.068); }
 .time { font-size: calc(var(--w) * 0.064); color: var(--ink-soft); }
 .venue { font-weight: 600; font-size: calc(var(--w) * 0.048); }
-.address { font-weight: 700; font-size: calc(var(--w) * 0.028); color: var(--ink-soft); }
 .countdown {
   display: flex;
   gap: calc(var(--w) * 0.01);
@@ -276,7 +275,6 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     </div>
     <div class="where">
       <p class="venue">باغ عمارت مزرعه</p>
-      <p class="address">کرج، انتهای جاده‌ی قزلحصار،<br>نرسیده به بلوار ابریشم،<br>بعد از کارواش ابریشم</p>
       <button class="link" type="button" data-open="maps">مسیریابی</button>
     </div>
   </div>
@@ -308,8 +306,9 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 </dialog>
 
 <dialog id="maps">
-  <h2>مسیریابی</h2>
-  <p>باغ عمارت مزرعه را در برنامه‌ی نقشه‌ی خودتان باز کنید.</p>
+  <h2>باغ عمارت مزرعه</h2>
+  <p>کرج، انتهای جاده‌ی قزلحصار،<br>نرسیده به بلوار ابریشم، بعد از کارواش ابریشم</p>
+  <p>مسیر را در برنامه‌ی نقشه‌ی خودتان باز کنید:</p>
   <div class="grid">
     <a class="button button--quiet" href="https://nshn.ir/?lat=35.785649&amp;lng=50.846964" target="_blank" rel="noopener">نشان</a>
     <a class="button button--quiet" href="https://balad.ir/location?latitude=35.785649&amp;longitude=50.846964&amp;zoom=16.5" target="_blank" rel="noopener">بلد</a>
