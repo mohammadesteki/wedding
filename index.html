@@ -148,16 +148,15 @@ p, h1, h2 { margin: 0; }
 .couple {
   display: flex;
   align-items: center;
-  margin-top: calc(var(--w) * 0.1);
+  margin-top: calc(var(--w) * 0.06);
 }
 .role { font-size: calc(var(--w) * 0.046); margin-inline: calc(var(--w) * 0.005); padding-top: calc(var(--w) * 0.07); }
 .heart { width: calc(var(--w) * 0.2); height: auto; }
 
 .names {
-  font-family: "Naskh", serif;
-  font-size: calc(var(--w) * 0.052);
-  line-height: 1.4;
-  color: var(--ink-soft);
+  font-family: "Great Vibes", cursive;
+  font-size: calc(var(--w) * 0.1);
+  line-height: 1.2;
 }
 
 .kids {
@@ -167,6 +166,8 @@ p, h1, h2 { margin: 0; }
   margin-top: calc(var(--w) * 0.02);
   object-fit: contain;
   object-position: center bottom;
+  transform: scale(1.12);
+  transform-origin: center top;
 }
 
 .rsvp-open {
@@ -256,11 +257,11 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
   </div>
 
   <div class="couple">
-    <span class="role">داماد</span>
+    <span class="role">محمد</span>
     <img class="heart" src="heart.webp" width="360" height="320" alt="">
-    <span class="role">عروس</span>
+    <span class="role">کوثر</span>
   </div>
-  <p class="names">محمد و کوثر</p>
+  <p class="names" lang="en" dir="ltr">Mohammad &amp; Kowsar</p>
 
   <img class="kids" src="kids.webp" alt="محمد و کوثر در کودکی">
   <button class="button rsvp-open" type="button" data-open="rsvp">پاسخ به دعوت</button>
