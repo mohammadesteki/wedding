@@ -8,19 +8,21 @@
 <meta name="color-scheme" content="light">
 <title>محمد و کوثر</title>
 <meta property="og:title" content="محمد و کوثر، دعوت به جشن عروسی">
-<meta property="og:description" content="چهارشنبه 02.10.1405، ساعت 18:30، باغ عمارت مزرعه">
+<meta property="og:description" content="چهارشنبه ۲ دی ۱۴۰۵، ساعت ۱۸:۳۰، باغ عمارت مزرعه">
 <meta property="og:image" content="https://mohammadesteki.github.io/wedding/preview.jpg">
 <style>
 @font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Naskh"; src: url("fonts/NotoNaskh.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Great Vibes"; src: url("fonts/GreatVibes-Wedding.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Alexandria"; src: url("fonts/Alexandria.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
   --ink: #5e0f0b;
   --ink-soft: #7c3932;
   --paper: #f2e3d0;
   --blue: #c7d7e7;
+  --gold: #b4935c;
+  --gold-soft: rgba(180, 147, 92, 0.45);
   --card-height: 100svh;
   --w: min(100vw, var(--card-height) * 9 / 16);
 }
@@ -32,7 +34,8 @@
 
 body {
   margin: 0;
-  background: var(--blue);
+  min-height: 100vh;
+  background: radial-gradient(ellipse 70% 90% at 50% 35%, #dce6f0, #b6c7d9);
   color: var(--ink);
   font-family: "Vazirmatn", Tahoma, sans-serif;
   line-height: 1.7;
@@ -49,11 +52,36 @@ p, h1, h2 { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(var(--w) * 0.07);
-  background: var(--paper) url("paper.jpg") center / cover;
+  padding-top: calc(var(--w) * 0.1);
+  background:
+    radial-gradient(130% 85% at 50% 38%, transparent 58%, rgba(110, 70, 40, 0.16)),
+    url("paper.jpg") center / cover,
+    var(--paper);
   text-align: center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 40px 100px rgba(30, 50, 80, 0.3);
 }
 .card > * { position: relative; }
+/* Double gold hairline frame, like a letterpress card */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--w) * 0.03);
+  z-index: 3;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -5px;
+  pointer-events: none;
+}
+/* Soft fade where the photo meets the bottom edge */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(242, 227, 208, 0), rgba(242, 227, 208, 0.9));
+  pointer-events: none;
+}
 .strands { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 55%; }
 .snow { position: absolute; inset: 0; }
 .snow::before, .snow::after {
@@ -88,62 +116,133 @@ p, h1, h2 { margin: 0; }
   font-weight: 400;
   font-size: calc(var(--w) * 0.25);
   line-height: 1;
+  /* Room for the swashes, which the satin fill would otherwise clip */
+  padding: 0.16em 0.16em 0.14em;
+  margin: -0.16em 0 -0.14em;
+  background: linear-gradient(100deg, #4d0b08 20%, #86271f 38%, #b4574c 50%, #86271f 62%, #4d0b08 80%);
+  background-size: 240% 100%;
+  background-position: 40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .verse {
-  margin-top: calc(var(--w) * 0.035);
+  margin-top: calc(var(--w) * 0.03);
   font-weight: 700;
-  font-size: calc(var(--w) * 0.036);
-  line-height: 1.75;
+  font-size: calc(var(--w) * 0.037);
+  line-height: 1.9;
   color: var(--ink-soft);
 }
+
+.flourish {
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * 0.42);
+  height: 1px;
+  margin-top: calc(var(--w) * 0.035);
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+}
+.flourish::before {
+  content: "";
+  width: calc(var(--w) * 0.02);
+  aspect-ratio: 1;
+  rotate: 45deg;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+}
+
+.verse, .date, .venue, .countdown b, .role { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
 
 .details {
-  display: flex;
-  gap: calc(var(--w) * 0.05);
-  margin-top: calc(var(--w) * 0.07);
-  padding-inline: calc(var(--w) * 0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  row-gap: calc(var(--w) * 0.035);
+  margin-top: calc(var(--w) * 0.035);
+  padding-inline: calc(var(--w) * 0.1);
   width: 100%;
 }
-.when, .where { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: start; }
-.when { padding-inline-end: calc(var(--w) * 0.05); border-inline-end: 2px solid var(--ink); }
-.date, .time, .venue { font-family: "Naskh", serif; line-height: 1.5; }
-.date { font-weight: 700; font-size: calc(var(--w) * 0.068); }
-.time { font-size: calc(var(--w) * 0.064); color: var(--ink-soft); }
-.venue { font-weight: 600; font-size: calc(var(--w) * 0.048); }
+.when, .where { position: relative; display: flex; flex-direction: column; align-items: center; }
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * 0.068);
+  height: calc(var(--w) * 0.068);
+  margin-bottom: calc(var(--w) * 0.01);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+  color: var(--gold);
+}
+.badge .icon { width: calc(var(--w) * 0.034); height: calc(var(--w) * 0.034); }
+.when::after {
+  content: "";
+  position: absolute;
+  inset-block: 4%;
+  inset-inline-end: 0;
+  width: 1px;
+  background: linear-gradient(transparent, var(--gold), transparent);
+}
+.date, .venue { font-weight: 700; line-height: 1.5; }
+.date { font-size: calc(var(--w) * 0.058); }
+.venue { font-size: calc(var(--w) * 0.047); }
+.meta { font-size: calc(var(--w) * 0.03); line-height: 1.6; color: var(--ink-soft); }
+.meta .dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-inline: calc(var(--w) * 0.014);
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: middle;
+}
 .countdown {
+  grid-column: 1 / -1;
+  justify-self: center;
   display: flex;
-  gap: calc(var(--w) * 0.01);
-  margin-top: calc(var(--w) * 0.02);
-  font-size: calc(var(--w) * 0.022);
+  direction: ltr;
+  padding: calc(var(--w) * 0.012) calc(var(--w) * 0.03);
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent) 1;
+  font-size: calc(var(--w) * 0.026);
   color: var(--ink-soft);
 }
-.countdown span {
-  display: grid;
-  flex: 1;
-  padding: calc(var(--w) * 0.008) 0;
-  border: 1px solid rgba(94, 15, 11, 0.25);
-  border-radius: calc(var(--w) * 0.02);
-  background: rgba(255, 255, 255, 0.35);
-  line-height: 1.3;
-  text-align: center;
-}
-.countdown b { font-family: "Naskh", serif; font-size: calc(var(--w) * 0.042); color: var(--ink); }
+.countdown span { display: grid; min-width: calc(var(--w) * 0.14); line-height: 1.35; }
+.countdown span + span { border-inline-start: 1px solid var(--gold-soft); }
+.countdown b { font-size: calc(var(--w) * 0.05); line-height: 1.4; color: var(--ink); }
 
 .link {
-  align-self: start;
-  margin-top: calc(var(--w) * 0.012);
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--w) * 0.012);
+  margin-top: calc(var(--w) * 0.006);
+  padding: calc(var(--w) * 0.008) calc(var(--w) * 0.03);
   border: 0;
-  background: none;
-  font: inherit;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 0 0 1px var(--gold-soft), 0 4px 12px rgba(94, 15, 11, 0.08);
+  font-family: inherit;
   font-weight: 700;
-  font-size: calc(var(--w) * 0.03);
+  font-size: calc(var(--w) * 0.032);
+  line-height: 1.6;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
   cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+.link:hover { background: rgba(255, 255, 255, 0.8); transform: translateY(-1px); }
+.link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.link .icon { width: 1.15em; height: 1.15em; color: var(--gold); }
 
 .couple {
   display: flex;
@@ -166,61 +265,282 @@ p, h1, h2 { margin: 0; }
 
 .rsvp-open {
   position: absolute;
-  bottom: calc(var(--w) * 0.05 + env(safe-area-inset-bottom));
+  bottom: calc(var(--w) * 0.065 + env(safe-area-inset-bottom));
+  z-index: 4;
+  padding-inline: 30px;
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font: inherit;
   font-weight: 700;
-  padding: 10px 22px;
+  padding: 11px 24px;
   border-radius: 999px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border: 0;
+  background: linear-gradient(180deg, #7a2219, var(--ink) 55%, #470906);
+  color: #f8ecdc;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(94, 15, 11, 0.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(227, 204, 149, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(94, 15, 11, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.button--quiet { background: var(--paper); color: var(--ink); box-shadow: none; }
-.button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.button .icon { width: 1.2em; height: 1.2em; color: #e9d3a2; }
+.button--quiet .icon { color: var(--gold); }
+.button[aria-pressed="true"] .icon { color: #e9d3a2; }
+.button:hover { transform: translateY(-1px); }
+.button:active { transform: translateY(0); }
+.button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.button--quiet {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(94, 15, 11, 0.22);
+}
+.button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #7a2219, var(--ink) 55%, #470906);
+  color: #f8ecdc;
+  box-shadow: inset 0 0 0 1px rgba(227, 204, 149, 0.5), 0 8px 20px rgba(94, 15, 11, 0.25);
+}
 
 dialog {
   width: min(92vw, 380px);
   border: 0;
-  border-radius: 22px;
-  padding: 24px 20px 20px;
-  background: var(--paper);
+  border-radius: 24px;
+  padding: 30px 24px 24px;
+  background: url("paper.jpg") center / cover, var(--paper);
   color: var(--ink);
   text-align: center;
-  box-shadow: 0 20px 60px rgba(94, 15, 11, 0.3);
+  box-shadow: 0 30px 80px rgba(40, 8, 6, 0.35), 0 2px 8px rgba(40, 8, 6, 0.12);
 }
-dialog::backdrop { background: rgba(94, 15, 11, 0.3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 18px;
+  pointer-events: none;
+}
+dialog::backdrop { background: rgba(50, 10, 8, 0.32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #gate::backdrop { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-dialog h2 { font-family: "Naskh", serif; font-size: 24px; margin-bottom: 6px; }
-dialog p { margin-bottom: 14px; color: var(--ink-soft); }
+dialog[open] { animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog[open]::backdrop { animation: fade 0.45s ease; }
+@keyframes pop { from { opacity: 0; translate: 0 14px; scale: 0.97; } }
+@keyframes fade { from { opacity: 0; } }
+dialog h2 { font-size: 23px; line-height: 1.6; margin-bottom: 8px; }
+#gate h2 { font-family: "Alexandria", "Vazirmatn", sans-serif; font-weight: 600; font-size: 28px; }
+dialog .flourish { width: 120px; margin: 0 auto 16px; }
+dialog .flourish::before { width: 7px; }
+dialog p { margin-bottom: 16px; color: var(--ink-soft); }
 .stack { display: grid; gap: 10px; }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.close { margin-top: 14px; }
+.close { margin-top: 16px; }
+
+/* Directions */
+.address {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+  text-align: start;
+}
+.address .icon { width: 22px; height: 22px; margin-top: 3px; color: var(--gold); }
+.address p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.85; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0 18px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(94, 15, 11, 0.2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+.chip .icon { width: 16px; height: 16px; }
+.chip.is-done { color: #3f6b3a; box-shadow: inset 0 0 0 1px rgba(63, 107, 58, 0.4); }
+.hint { font-size: 14px; }
+dialog .hint { margin-bottom: 10px; }
+.apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(94, 15, 11, 0.12);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.app:hover { background: #fff; transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--gold-soft), 0 8px 18px rgba(94, 15, 11, 0.1); }
+.app:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.app-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(94, 15, 11, 0.08), 0 3px 8px rgba(94, 15, 11, 0.14);
+  object-fit: contain;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.app:hover .app-logo { transform: scale(1.08) rotate(-4deg); }
+.app .open { width: 14px; height: 14px; margin-inline-start: auto; color: var(--gold); }
 
 label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; text-align: start; }
 input {
   font: inherit;
   font-size: 16px;
-  padding: 11px 14px;
-  border: 1px solid var(--blue);
+  padding: 12px 16px;
+  border: 1px solid rgba(94, 15, 11, 0.18);
   border-radius: 14px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.75);
   color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+input::placeholder { color: rgba(124, 57, 50, 0.45); }
+input:focus { outline: none; border-color: var(--ink); background: #fff; box-shadow: 0 0 0 3px rgba(94, 15, 11, 0.12); }
 .error { min-height: 1.7em; font-size: 14px; }
 .status { margin-top: 12px; font-weight: 700; }
 .fallback p { margin: 12px 0 10px; }
-.contact { margin-top: 14px; font-size: 14px; }
-.contact a { color: var(--ink); }
+dialog .contact { margin: 18px 0 8px; font-size: 14px; }
+.chip.phone { margin: 0; color: var(--ink); text-decoration: none; }
+.chip.phone .icon { color: var(--gold); }
+
+/* The card's content rises in, one line after another, once the gate opens */
+.script { --i: 0; }
+.verse { --i: 1; }
+.card > .flourish { --i: 2; }
+.details { --i: 3; }
+.couple { --i: 4; }
+.kids { --i: 5; }
+.rsvp-open { --i: 6; }
+.card > :is(.script, .verse, .flourish, .details, .couple, .kids, .rsvp-open) { opacity: 0; }
+.card.is-open > :is(.script, .verse, .flourish, .details, .couple, .kids, .rsvp-open) {
+  opacity: 1;
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 120ms) backwards;
+}
+@keyframes rise { from { opacity: 0; translate: 0 calc(var(--w) * 0.03); } }
+
+/* Easter eggs: tappable spots and the little message that pops down */
+.heart { cursor: pointer; }
+.script, .heart, .kids, .countdown {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.toast {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: min(88vw, 360px);
+  padding: 10px 20px;
+  border-radius: 18px;
+  background: rgba(248, 236, 220, 0.97);
+  box-shadow: inset 0 0 0 1px var(--gold-soft), 0 14px 34px rgba(40, 8, 6, 0.22);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+  opacity: 0;
+  translate: -50% -150%;
+  transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25), opacity 0.3s ease;
+  pointer-events: none;
+}
+.toast.is-shown { opacity: 1; translate: -50% 0; }
+
+/* Playful touches, only for people who have not asked for reduced motion */
+.mini-heart { position: absolute; z-index: 5; pointer-events: none; }
+.mini-heart svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  /* "Wedding" writes itself in, then its satin sheen drifts */
+  .card.is-open > .script {
+    animation:
+      write 2s cubic-bezier(0.55, 0.1, 0.35, 1) backwards,
+      sheen 7s ease-in-out 2s infinite alternate;
+  }
+  /* The gold rule draws out from the middle and the diamond pops */
+  .card.is-open > .flourish { animation: draw 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards; }
+  .card.is-open > .flourish::before, dialog[open] .flourish::before { animation: pop-in 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) 0.9s backwards; }
+  dialog[open] .flourish { animation: draw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
+  /* Icon badges bounce in; the pin bobs now and then */
+  .card.is-open .badge { animation: pop-in 0.7s cubic-bezier(0.3, 1.7, 0.5, 1) 0.75s backwards; }
+  .where .badge .icon { animation: bob 2.8s ease-in-out 2s infinite; }
+  .link .icon { animation: nudge 3.2s ease-in-out 2.5s infinite; }
+  /* The names glide in from either side to meet at the heart */
+  .card.is-open .role:first-child { animation: from-left 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s backwards; }
+  .card.is-open .role:last-child { animation: from-right 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s backwards; }
+  /* The heart beats */
+  .card.is-open .heart { animation: heartbeat 2.6s ease-in-out 1.4s infinite; transform-origin: 50% 60%; }
+  /* The RSVP button glints and its envelope gives a little wiggle */
+  .rsvp-open { overflow: hidden; }
+  .rsvp-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 236, 200, 0.4) 50%, transparent 70%);
+    translate: -130% 0;
+    animation: glint 5s ease-in-out 2.5s infinite;
+    pointer-events: none;
+  }
+  .rsvp-open .icon { animation: wiggle 5s ease-in-out 2.8s infinite; }
+  /* Countdown digits drop in when they change */
+  .countdown b.tick { animation: tick 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+}
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sheen { from { background-position: 90% 0; } to { background-position: 10% 0; } }
+@keyframes draw { from { opacity: 0; scale: 0 1; } }
+@keyframes pop-in { from { opacity: 0; scale: 0; } }
+@keyframes bob { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 -3px; } 90% { translate: 0 1px; } }
+@keyframes nudge { 0%, 75%, 100% { translate: 0 0; } 85% { translate: 2px -2px; } }
+@keyframes from-left { from { opacity: 0; translate: -30px 0; } }
+@keyframes from-right { from { opacity: 0; translate: 30px 0; } }
+@keyframes heartbeat { 0%, 40%, 100% { scale: 1; } 10% { scale: 1.09; } 20% { scale: 1; } 30% { scale: 1.05; } }
+@keyframes glint { 0% { translate: -130% 0; } 30%, 100% { translate: 130% 0; } }
+@keyframes wiggle { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -14deg; } 88% { rotate: 11deg; } 92% { rotate: -6deg; } 96% { rotate: 3deg; } }
+@keyframes tick { from { opacity: 0; translate: 0 -35%; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.is-open > * { animation-name: fade; }
+  dialog[open], dialog[open]::backdrop { animation: none; }
+  .toast { translate: -50% 0; transition: opacity 0.3s ease; }
+}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.4c-.9-1-2.6-.6-2.6.8 0 1.4 2.6 2.9 2.6 2.9s2.6-1.5 2.6-2.9c0-1.4-1.7-1.8-2.6-.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-navigate" viewBox="0 0 24 24"><path d="M20 4L3.5 10.6l7 2.9 2.9 7z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.6v13l5.5-2.1 6 2.4 5.5-2.1v-13L15 6.9z"/><path d="M9 4.5v13M15 6.9v13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6.2L20.2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a10.5 10.5 0 0 0 5 5l1.3-2 4 1.5v2.6a2.4 2.4 0 0 1-2.6 2.4A15 15 0 0 1 4.2 6.1a2.4 2.4 0 0 1 2.4-2.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M17 17L7 7M15 7H7v8"/></symbol>
+</svg>
 
 <main class="card">
   <svg class="strands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#9fb6cf" stroke-opacity="0.9">
@@ -232,21 +552,24 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 
   <h1 class="script" lang="en" dir="ltr">Wedding</h1>
   <p class="verse">بیا تا گل برافشانیم و می در ساغر اندازیم<br>فلک را سقف بشکافیم و طرحی نو دراندازیم</p>
+  <div class="flourish" aria-hidden="true"></div>
 
   <div class="details">
     <div class="when">
-      <p class="date">02.10.1405</p>
-      <p class="time">18:30</p>
-      <div class="countdown">
-        <span><b data-unit="days">00</b>روز</span>
-        <span><b data-unit="hours">00</b>ساعت</span>
-        <span><b data-unit="minutes">00</b>دقیقه</span>
-        <span><b data-unit="seconds">00</b>ثانیه</span>
-      </div>
+      <span class="badge" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+      <p class="date">۲ دی ۱۴۰۵</p>
+      <p class="meta">چهارشنبه<span class="dot" aria-hidden="true"></span>ساعت ۱۸:۳۰</p>
     </div>
     <div class="where">
+      <span class="badge" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
       <p class="venue">باغ عمارت مزرعه</p>
-      <button class="link" type="button" data-open="maps">مسیریابی</button>
+      <button class="link" type="button" data-open="maps"><svg class="icon" aria-hidden="true"><use href="#i-navigate"/></svg>مسیریابی</button>
+    </div>
+    <div class="countdown">
+      <span><b data-unit="days">۰۰</b>روز</span>
+      <span><b data-unit="hours">۰۰</b>ساعت</span>
+      <span><b data-unit="minutes">۰۰</b>دقیقه</span>
+      <span><b data-unit="seconds">۰۰</b>ثانیه</span>
     </div>
   </div>
 
@@ -257,10 +580,13 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
   </div>
 
   <img class="kids" src="kids.webp" alt="محمد و کوثر در کودکی">
-  <button class="button rsvp-open" type="button" data-open="rsvp">پاسخ به دعوت</button>
+  <button class="button rsvp-open" type="button" data-open="rsvp"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>پاسخ به دعوت</button>
 </main>
 
+<div class="toast" role="status" aria-live="polite"></div>
+
 <dialog id="gate">
+  <div class="flourish" aria-hidden="true"></div>
   <h2>محمد و کوثر</h2>
   <p>برای دیدن کارت دعوت، نام و شماره‌ی موبایلتان را بنویسید.</p>
   <form id="gate-form" class="stack">
@@ -268,39 +594,46 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
       <input id="guest-name" autocomplete="name">
     </label>
     <label>شماره‌ی موبایل
-      <input id="guest-phone" type="tel" autocomplete="tel" dir="ltr" placeholder="09xx xxx xxxx">
+      <input id="guest-phone" type="tel" autocomplete="tel" dir="ltr" placeholder="۰۹۱۲ ۱۲۳ ۴۵۶۷">
     </label>
     <p id="gate-error" class="error" role="alert"></p>
-    <button class="button" type="submit">دیدن کارت دعوت</button>
+    <button class="button" type="submit">دیدن کارت دعوت<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </form>
 </dialog>
 
 <dialog id="maps">
+  <div class="flourish" aria-hidden="true"></div>
   <h2>باغ عمارت مزرعه</h2>
-  <p>کرج، انتهای جاده‌ی قزلحصار،<br>نرسیده به بلوار ابریشم، بعد از کارواش ابریشم</p>
-  <p>مسیر را در برنامه‌ی نقشه‌ی خودتان باز کنید:</p>
-  <div class="grid">
-    <a class="button button--quiet" href="https://nshn.ir/?lat=35.785649&amp;lng=50.846964" target="_blank" rel="noopener">نشان</a>
-    <a class="button button--quiet" href="https://balad.ir/location?latitude=35.785649&amp;longitude=50.846964&amp;zoom=16.5" target="_blank" rel="noopener">بلد</a>
-    <a class="button button--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=35.785649%2C50.846964" target="_blank" rel="noopener">گوگل‌مپ</a>
-    <a class="button button--quiet" href="https://waze.com/ul?ll=35.785649%2C50.846964&amp;navigate=yes" target="_blank" rel="noopener">ویز</a>
+  <div class="address">
+    <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+    <p id="venue-address">کرج، انتهای جاده‌ی قزلحصار،<br>نرسیده به بلوار ابریشم، بعد از کارواش ابریشم</p>
+  </div>
+  <button id="copy-address" class="chip" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>کپی نشانی</span></button>
+  <p class="hint">مسیر را در برنامه‌ی نقشه‌ی خودتان باز کنید:</p>
+  <div class="apps">
+    <a class="app" href="https://nshn.ir/?lat=35.785649&amp;lng=50.846964" target="_blank" rel="noopener"><img class="app-logo" src="icons/neshan.png" width="96" height="96" alt="">نشان<svg class="icon open" aria-hidden="true"><use href="#i-open"/></svg></a>
+    <a class="app" href="https://balad.ir/location?latitude=35.785649&amp;longitude=50.846964&amp;zoom=16.5" target="_blank" rel="noopener"><img class="app-logo" src="icons/balad.png" width="96" height="96" alt="">بلد<svg class="icon open" aria-hidden="true"><use href="#i-open"/></svg></a>
+    <a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=35.785649%2C50.846964" target="_blank" rel="noopener"><img class="app-logo" src="icons/google-maps.png" width="96" height="96" alt="">گوگل‌مپ<svg class="icon open" aria-hidden="true"><use href="#i-open"/></svg></a>
+    <a class="app" href="https://waze.com/ul?ll=35.785649%2C50.846964&amp;navigate=yes" target="_blank" rel="noopener"><img class="app-logo" src="icons/waze.png" width="96" height="96" alt="">ویز<svg class="icon open" aria-hidden="true"><use href="#i-open"/></svg></a>
   </div>
   <form method="dialog"><button class="button button--quiet close">بستن</button></form>
 </dialog>
 
 <dialog id="rsvp">
+  <div class="flourish" aria-hidden="true"></div>
   <h2 id="greeting"></h2>
-  <p>با شادی از شما دعوت می‌کنیم که در جشن عروسی ما کنارمان باشید. لطفاً خبرمان کنید که می‌آیید یا نه.</p>
+  <p>با دلی سرشار از شوق، شما را به جشن پیوندمان فرا می‌خوانیم. حضور گرمتان زیباترین هدیه‌ی ماست؛ خوشحال می‌شویم از آمدنتان باخبرمان کنید.</p>
   <div class="stack">
-    <button class="button button--quiet" type="button" data-answer="yes">می‌آیم</button>
-    <button class="button button--quiet" type="button" data-answer="no">متأسفانه نمی‌توانم بیایم</button>
+    <button class="button button--quiet" type="button" data-answer="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>با کمال میل می‌آیم</button>
+    <button class="button button--quiet" type="button" data-answer="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>با کمال تأسف، نمی‌توانم بیایم</button>
   </div>
   <p id="rsvp-status" class="status" role="status"></p>
   <div id="rsvp-fallback" class="fallback" hidden>
     <p>پاسخ شما ثبت نشد. با دکمه‌ی زیر همین پاسخ را پیامک کنید.</p>
-    <a id="rsvp-sms" class="button" href="#">فرستادن پیامک</a>
+    <a id="rsvp-sms" class="button" href="#"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>فرستادن پیامک</a>
   </div>
-  <p class="contact">سؤالی دارید؟ با محمد تماس بگیرید: <a href="tel:+989334146238" dir="ltr">0933 414 6238</a></p>
+  <p class="contact">سؤالی دارید؟ با محمد تماس بگیرید:</p>
+  <a class="chip phone" href="tel:+989334146238"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr">۰۹۳۳ ۴۱۴ ۶۲۳۸</span></a>
   <form method="dialog"><button class="button button--quiet close">بستن</button></form>
 </dialog>
 
@@ -309,10 +642,17 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbyP5dtoGKV7guJJTCo0fd
 const HOST_PHONE = "+989334146238";
 const STORAGE_KEY = "wedding-guest";
 const ANSWER_TEXT = { yes: "می‌آیم", no: "نمی‌توانم بیایم" };
-const THANKS_TEXT = { yes: "ممنون! منتظرتان هستیم.", no: "ممنون که خبر دادید. جایتان خالی خواهد بود." };
+const THANKS_TEXT = {
+  yes: "از همراهی‌تان بی‌نهایت خوشحالیم؛ چشم‌انتظار دیدارتان هستیم.",
+  no: "سپاس که باخبرمان کردید؛ جایتان در این شب بسیار خالی خواهد بود.",
+};
 
 function toLatinDigits(text) {
   return text.replace(/[۰-۹٠-٩]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(digit) % 10);
+}
+
+function toPersianDigits(text) {
+  return text.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 }
 
 function normalizedPhone(rawPhone) {
@@ -341,6 +681,230 @@ async function sendToSheet(guest) {
 
 const WEDDING_START = new Date("2026-12-23T18:30:00+03:30");
 
+const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const card = document.querySelector(".card");
+const bigHeart = document.querySelector(".heart");
+const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.6-9.4C.9 8 3.2 4.3 6.9 4.3c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.7 0 6 3.7 4.5 7.3C19.6 16.3 12 21 12 21z"/></svg>';
+const HEART_COLORS = ["#5e0f0b", "#a8322a", "#c9a46a", "#d98b84"];
+let ambientHearts = null;
+
+// Little hearts that float up from an element and fade away.
+const TEAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 10.2 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.5 12 2.5z"/><ellipse cx="9.6" cy="14.8" rx="1.4" ry="2.4" fill="#fff" opacity=".7"/></svg>';
+const TEAR_COLORS = ["#6fa3d8", "#5a92cc", "#8bb7e3"];
+const SAD_FACE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#5e0f0b" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="21" fill="#f8ecdc"/><path d="M14 15.8l6.5-2.6M34 15.8l-6.5-2.6"/><path d="M15 23.5c1.6-2 5-2 6.6 0M26.4 23.5c1.6-2 5-2 6.6 0"/><path d="M18.5 35c3-3 8-3 11 0"/><circle cx="12.5" cy="29.5" r="2.6" fill="#e9a59c" stroke="none" opacity=".6"/><circle cx="35.5" cy="29.5" r="2.6" fill="#e9a59c" stroke="none" opacity=".6"/></svg>';
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+// Puts a small decoration centred on (x, y), given in viewport coordinates.
+// Inside a dialog it is fixed to the screen, so it neither scrolls nor gets clipped by the dialog.
+function spawn(into, html, x, y, size, color = "") {
+  const fixed = into.tagName === "DIALOG";
+  const box = fixed ? { left: 0, top: 0 } : into.getBoundingClientRect();
+  const el = document.createElement("span");
+  el.className = "mini-heart";
+  el.innerHTML = html;
+  el.style.cssText = `position:${fixed ? "fixed" : "absolute"};left:${x - box.left - size / 2}px;top:${y - box.top - size / 2}px;width:${size}px;height:${size}px;color:${color}`;
+  into.appendChild(el);
+  return el;
+}
+
+// Little hearts that float up from an element and fade away.
+function floatHearts(from, into, count, { spread = 60, rise = 120, size = [10, 18], duration = 1800, gap = 45 } = {}) {
+  if (!motionOK) return;
+  const origin = from.getBoundingClientRect();
+  const x = origin.left + origin.width / 2;
+  const y = origin.top + origin.height / 2;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const px = size[0] + Math.random() * (size[1] - size[0]);
+      const dx = (Math.random() - 0.5) * spread;
+      const lift = rise * (0.7 + Math.random() * 0.5);
+      const heart = spawn(into, HEART_SVG, x, y, px, pick(HEART_COLORS));
+      heart.animate([
+        { transform: "translate(0, 0) scale(0.2)", opacity: 0 },
+        { transform: `translate(${dx * 0.3}px, ${-lift * 0.25}px) scale(1) rotate(${dx / 5}deg)`, opacity: 1, offset: 0.2 },
+        { transform: `translate(${dx}px, ${-lift}px) scale(0.7) rotate(${dx / 2}deg)`, opacity: 0 },
+      ], { duration: duration * (0.85 + Math.random() * 0.3), easing: "cubic-bezier(0.2, 0.6, 0.3, 1)" }).onfinish = () => heart.remove();
+    }, i * gap);
+  }
+}
+
+// A little face peeks over the end of the button, sobs, and tears roll down and fall.
+function cry(from, into) {
+  if (!motionOK) return;
+  const r = from.getBoundingClientRect();
+  const size = 40;
+  const x = r.left + 6;
+  const y = r.top + r.height / 2;
+  const face = spawn(into, SAD_FACE_SVG, x, y, size);
+  face.animate([
+    { transform: "translateY(10px) scale(0) rotate(-15deg)", opacity: 0 },
+    { transform: "translateY(0) scale(1.15) rotate(5deg)", opacity: 1, offset: 0.1 },
+    { transform: "translateY(0) scale(1) rotate(0)", offset: 0.17 },
+    { transform: "translateY(1.5px) scale(1.03, 0.95)", offset: 0.27 },
+    { transform: "translateY(0) scale(1)", offset: 0.37 },
+    { transform: "translateY(1.5px) scale(1.03, 0.95)", offset: 0.47 },
+    { transform: "translateY(0) scale(1)", offset: 0.57 },
+    { transform: "translateY(1.5px) scale(1.03, 0.95)", offset: 0.67 },
+    { transform: "translateY(0) scale(1)", opacity: 1, offset: 0.85 },
+    { transform: "translateY(-6px) scale(0.85)", opacity: 0 },
+  ], { duration: 3000, easing: "ease-in-out" }).onfinish = () => face.remove();
+
+  const eyes = [x - size * 0.12, x + size * 0.12];
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      const side = i % 2;
+      const px = 10 + Math.random() * 4;
+      const drift = (side ? 1 : -1) * (5 + Math.random() * 12);
+      const fall = 110 + Math.random() * 70;
+      const tear = spawn(into, TEAR_SVG, eyes[side], y + size * 0.08, px, pick(TEAR_COLORS));
+      tear.style.filter = "drop-shadow(0 1px 1.5px rgba(30, 60, 100, 0.3))";
+      tear.animate([
+        { transform: "translate(0, 0) scale(0.2, 0.4)", opacity: 0 },
+        { transform: `translate(${drift * 0.2}px, ${size * 0.18}px) scale(1)`, opacity: 1, offset: 0.18 },
+        { transform: `translate(${drift}px, ${fall}px) scale(0.85, 1.2)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 400, easing: "cubic-bezier(0.45, 0, 0.9, 0.55)" }).onfinish = () => tear.remove();
+    }, 450 + i * 200);
+  }
+}
+
+/* ---------- Easter eggs ---------- */
+const SPARKLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4-2.4 8.1-2.4-8.1L1.5 12l8.1-2.4z"/></svg>';
+const SPARKLE_COLORS = ["#c9a46a", "#e3cc95", "#b4935c", "#f1dfb0"];
+const toast = document.querySelector(".toast");
+let toastTimer = null;
+
+function showToast(text, ms = 3400) {
+  toast.textContent = text;
+  toast.classList.add("is-shown");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-shown"), ms);
+}
+
+// "1580000" -> "۱٬۵۸۰٬۰۰۰"
+const persianNumber = (n) => toPersianDigits(Math.round(n).toLocaleString("en-US")).replace(/,/g, "٬");
+
+// Hearts falling from the top of the card, like confetti.
+function rainHearts(count = 40) {
+  if (!motionOK) return;
+  const box = card.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const px = 12 + Math.random() * 14;
+      const sway = (Math.random() - 0.5) * 90;
+      const heart = spawn(card, HEART_SVG, box.left + Math.random() * box.width, box.top - 20, px, pick(HEART_COLORS));
+      heart.animate([
+        { transform: "translate(0, 0) rotate(0deg)", opacity: 0 },
+        { opacity: 1, offset: 0.1 },
+        { transform: `translate(${sway}px, ${box.height + 40}px) rotate(${sway * 2}deg)`, opacity: 0.9 },
+      ], { duration: 2600 + Math.random() * 1600, easing: "cubic-bezier(0.3, 0.1, 0.6, 1)" }).onfinish = () => heart.remove();
+    }, i * 60);
+  }
+}
+
+// Gold sparkles bursting out of an element.
+function sparkle(from, into, count = 26) {
+  if (!motionOK) return;
+  const r = from.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 30 + Math.random() * 90;
+      const star = spawn(into, SPARKLE_SVG, r.left + Math.random() * r.width, r.top + r.height * (0.3 + Math.random() * 0.4), 8 + Math.random() * 12, pick(SPARKLE_COLORS));
+      star.animate([
+        { transform: "translate(0, 0) scale(0) rotate(0deg)", opacity: 0 },
+        { transform: `translate(${Math.cos(angle) * dist * 0.4}px, ${Math.sin(angle) * dist * 0.4}px) scale(1.1) rotate(90deg)`, opacity: 1, offset: 0.3 },
+        { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist + 30}px) scale(0.4) rotate(200deg)`, opacity: 0 },
+      ], { duration: 1200 + Math.random() * 600, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }).onfinish = () => star.remove();
+    }, i * 25);
+  }
+}
+
+// 1. Tapping the heart over and over
+const HEART_MILESTONES = {
+  5: "انگار شما هم مثل ما حسابی هیجان‌زده‌اید! 💕",
+  12: "آروم‌تر! قلب عروس و داماد همین حالا هم تند می‌زنه 😄",
+  25: "رسماً عضو تیم عاشق‌ها شدید! 🏅",
+  50: "باشه، قبول! شما از همه بیشتر دوستمون دارید 🥹",
+};
+let heartTaps = 0;
+function onHeartTap() {
+  heartTaps += 1;
+  const message = HEART_MILESTONES[heartTaps];
+  if (!message) return;
+  showToast(message);
+  if (heartTaps >= 25) rainHearts(heartTaps >= 50 ? 70 : 40);
+}
+
+// 2. Tapping the photo of the little couple
+const KIDS_LINES = [
+  "سلام! ما همون محمد و کوثریم، فقط یه کم کوچیک‌تر 😄",
+  "لباس‌هامون قشنگ شده؟ 🤵👰",
+  "کیک عروسی یادتون نره! 🎂",
+  "عکس یادگاری با ما فراموش نشه 📸",
+];
+let kidsLine = 0;
+function onKidsTap() {
+  showToast(KIDS_LINES[kidsLine % KIDS_LINES.length]);
+  kidsLine += 1;
+  if (motionOK) {
+    document.querySelector(".kids").animate(
+      [{ translate: "0 0" }, { translate: "0 -12px" }, { translate: "0 0" }, { translate: "0 -5px" }, { translate: "0 0" }],
+      { duration: 650, easing: "ease-out" },
+    );
+  }
+}
+
+// The calendar date in Tehran, as "YYYY-MM-DD"
+const tehranDate = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(date);
+
+// 3. Tapping the countdown shows the wait in other units
+let countdownTaps = 0;
+function onCountdownTap() {
+  const seconds = Math.ceil((WEDDING_START - Date.now()) / 1000);
+  if (seconds <= 0) { showToast("جشن شروع شده! 🎉"); return; }
+  const nights = Math.round((Date.parse(tehranDate(WEDDING_START)) - Date.parse(tehranDate(new Date()))) / 86400000);
+  const lines = [
+    `یعنی فقط ${persianNumber(seconds)} ثانیه‌ی دیگه! ⏳`,
+    `یا حدود ${persianNumber(seconds * 72 / 60)} تپش قلب دیگه 💓`,
+    nights > 0 ? `یا فقط ${persianNumber(nights)} شب خوابیدن دیگه 😴` : "امشب شب جشنه! 🎉",
+  ];
+  showToast(lines[countdownTaps % lines.length]);
+  countdownTaps += 1;
+}
+
+// 4. Triple-tapping "Wedding"
+let titleTaps = 0;
+let titleTimer = null;
+function onTitleTap(event) {
+  titleTaps += 1;
+  clearTimeout(titleTimer);
+  titleTimer = setTimeout(() => { titleTaps = 0; }, 700);
+  if (titleTaps < 3) return;
+  titleTaps = 0;
+  sparkle(event.currentTarget, card);
+  showToast("✨ یه شب رویایی در راهه!");
+}
+
+// 5. A special hello, depending on who is visiting and when
+function welcomeSurprise(guest) {
+  const hour = new Date().getHours();
+  let message = "";
+  if (guest.phone === normalizedPhone(HOST_PHONE)) message = "سلام آقای داماد! 🤵 اومدی کارت خودت رو چک کنی؟ 😄";
+  else if (tehranDate(new Date()) === tehranDate(WEDDING_START)) message = "امروز همون روزه! 🎉 منتظرتون هستیم";
+  else if (hour < 5) message = "این وقت شب هم به یاد ما بودید؟ 🌙 ممنونیم!";
+  if (message) setTimeout(() => showToast(message, 4500), 2200);
+}
+
+function startHeartbeatHearts() {
+  if (!motionOK) return;
+  setTimeout(() => floatHearts(bigHeart, card, 10, { spread: 150, rise: 160, gap: 70 }), 1600);
+  clearInterval(ambientHearts);
+  ambientHearts = setInterval(() => {
+    if (document.hidden || document.querySelector("dialog[open]")) return;
+    floatHearts(bigHeart, card, 1, { spread: 50, rise: 90, size: [8, 13], duration: 2400 });
+  }, 2600);
+}
+
 function showCountdown() {
   const countdown = document.querySelector(".countdown");
   const remaining = Math.ceil((WEDDING_START - Date.now()) / 1000);
@@ -352,7 +916,13 @@ function showCountdown() {
     seconds: remaining % 60,
   };
   for (const [unit, value] of Object.entries(units)) {
-    countdown.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, "0");
+    const digits = countdown.querySelector(`[data-unit="${unit}"]`);
+    const text = toPersianDigits(String(value).padStart(2, "0"));
+    if (digits.textContent === text) continue;
+    digits.textContent = text;
+    digits.classList.remove("tick");
+    void digits.offsetWidth;
+    digits.classList.add("tick");
   }
 }
 
@@ -363,6 +933,9 @@ function showInvitation(guest) {
   document.getElementById("greeting").textContent = guest.name + " عزیز،";
   markAnswer(guest.answer);
   gate.close();
+  card.classList.add("is-open");
+  startHeartbeatHearts();
+  welcomeSurprise(guest);
 }
 
 function enterInvitation(event) {
@@ -398,7 +971,7 @@ function answerInvitation(answer) {
   rememberGuest(guest);
   markAnswer(answer);
   document.getElementById("rsvp-fallback").hidden = true;
-  status.textContent = "در حال ثبت…";
+  status.textContent = "در حال ثبت پاسخ شما…";
   sendToSheet(guest)
     .then(() => { status.textContent = THANKS_TEXT[answer]; })
     .catch(() => offerSms(guest));
@@ -412,7 +985,41 @@ document.querySelectorAll("[data-open]").forEach((button) => {
   button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal());
 });
 document.querySelectorAll("[data-answer]").forEach((button) => {
-  button.addEventListener("click", () => answerInvitation(button.dataset.answer));
+  button.addEventListener("click", () => {
+    answerInvitation(button.dataset.answer);
+    const dialog = document.getElementById("rsvp");
+    if (button.dataset.answer === "yes") floatHearts(button, dialog, 16, { spread: 220, rise: 200, gap: 35 });
+    else cry(button, dialog);
+  });
+});
+bigHeart.addEventListener("click", () => {
+  floatHearts(bigHeart, card, 14, { spread: 170, rise: 170, duration: 1700, gap: 30 });
+  if (motionOK) bigHeart.animate([{ scale: 1 }, { scale: 0.85 }, { scale: 1.12 }, { scale: 1 }], { duration: 500, easing: "ease-out" });
+  onHeartTap();
+});
+document.querySelector(".kids").addEventListener("click", onKidsTap);
+document.querySelector(".countdown").addEventListener("click", onCountdownTap);
+document.querySelector(".script").addEventListener("click", onTitleTap);
+document.getElementById("copy-address").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const label = button.querySelector("span");
+  const icon = button.querySelector("use");
+  const venue = document.querySelector("#maps h2").textContent;
+  const address = document.getElementById("venue-address").innerText.replace(/\s+/g, " ").trim();
+  try {
+    await navigator.clipboard.writeText(`${venue}، ${address}`);
+    label.textContent = "نشانی کپی شد";
+    icon.setAttribute("href", "#i-check");
+    button.classList.add("is-done");
+  } catch {
+    label.textContent = "کپی نشد";
+  }
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => {
+    label.textContent = "کپی نشانی";
+    icon.setAttribute("href", "#i-copy");
+    button.classList.remove("is-done");
+  }, 2400);
 });
 showCountdown();
 setInterval(showCountdown, 500);
